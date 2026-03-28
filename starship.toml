@@ -1,0 +1,34 @@
+# 1. Define the layout: Only show user, directory, and the arrow. 
+# This removes "via python", "on docker", etc. automatically.
+format = """
+[╭─ ](bold red)$username$hostname
+[╰─](bold red)$character
+"""
+
+# 2. Make the "Aeneos" system info red and cool
+[username]
+style_user = "bold red"
+show_always = true
+format = "[$user]($style)" # Shows 'aeneos'
+
+[hostname]
+ssh_only = false
+format = "🔺[$hostname](bold red) " # Shows '@arc6' (or your hostname)
+disabled = false
+
+# 3. The Red Arrow
+[character]
+success_symbol = "[❯](bold red)"
+error_symbol = "[❯](bold red)"
+vimcmd_symbol = "[❮](green)"
+
+# 4. The Directory (Blue/White to contrast with Red)
+[directory]
+truncation_length = 3
+truncation_symbol = "…/"
+style = "bold white"
+read_only = " 🔒"
+
+# 5. Disable the "package" noise explicitly (just in case)
+[package]
+disabled = true
